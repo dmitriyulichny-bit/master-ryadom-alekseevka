@@ -1,14 +1,12 @@
 
 (function () {
-  const SUPABASE_URL =
-    "https://snizypdkgpjcihjqetwg.supabase.co";
+  const SUPABASE_URL = "https://snizypdkgpjcihjqetwg.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_av5QcEqW9iR3A0dMepPoAQ_odUrGzUw";
 
-  const SUPABASE_KEY =
-    "sb_publishable_av5QcEqW9iR3A0dMepPoAQ_odUrGzUw";
-
-  if (window.vkBridge) {
-    window.vkBridge.send("VKWebAppInit").catch(() => {});
-  }
+  const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
   const service = document.getElementById("service");
 
@@ -18,6 +16,7 @@
       document.getElementById("requestSection").scrollIntoView({
         behavior: "smooth"
       });
+      service.focus();
     });
   });
 
@@ -33,54 +32,32 @@
     hint.hidden = !hint.hidden;
   });
 
-  const form = document.getElementById("requestForm");
-  const notice = document.getElementById("notice");
-  const submitButton = form.querySelector('button[type="submit"]');
-
-  form.addEventListener("submit", async (e) => {
+  document.getElementById("requestForm").addEventListener("submit", async (e) => {
     e.preventDefault();
 
+    const notice = document.getElementById("notice");
     notice.hidden = false;
     notice.textContent = "Отправляем заявку...";
-    submitButton.disabled = true;
 
     const request = {
       name: document.getElementById("name").value.trim(),
       phone: document.getElementById("phone").value.trim(),
       service: service.value,
       address: document.getElementById("address").value.trim(),
-      description: document.getElementById("details").value.trim()
+      description: document.getElementById("details").value.trim(),
+      status: "new"
     };
 
-    try {
-      const response = await fetch(
-        `${SUPABASE_URL}/rest/v1/requests`,
-        {
-          method: "POST",
-          headers: {
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
-            "Content-Type": "application/json",
-            Prefer: "return=minimal"
-          },
-          body: JSON.stringify(request)
-        }
-      );
+    const { error } = await supabase
+      .from("requests")
+      .insert([request]);
 
-      if (!response.ok) {
-        throw new Error(await response.text());
-      }
-
-      notice.textContent =
-        "Заявка отправлена! Мы свяжемся с вами.";
-
-      form.reset();
-    } catch (error) {
-      console.error("Ошибка отправки заявки:", error);
-      notice.textContent =
-        "Не удалось отправить заявку. Попробуйте позже.";
-    } finally {
-      submitButton.disabled = false;
+    if (error) {
+      notice.textContent = "Ошибка отправки: " + error.message;
+      return;
     }
+
+    notice.textContent = "Заявка успешно отправлена! Мы скоро с вами свяжемся.";
+    document.getElementById("requestForm").reset();
   });
 })();
