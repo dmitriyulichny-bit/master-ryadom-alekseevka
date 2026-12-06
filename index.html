@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1677ff">
+  <title>Мастер рядом — Алексеевка</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand-mark">М</div>
+    <div>
+      <h1>Мастер рядом</h1>
+      <p>Алексеевка</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">Помощь рядом</span>
+      <h2>Какой мастер<br>вам нужен?</h2>
+      <p>Оставьте заявку — поможем найти специалиста.</p>
+      <button class="primary" id="openRequest">Вызвать мастера</button>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h3>Популярные услуги</h3>
+        <span>Алексеевка</span>
+      </div>
+      <div class="categories" id="categories">
+        <button class="category" data-service="Сантехник"><span>🚿</span><b>Сантехник</b></button>
+        <button class="category" data-service="Электрик"><span>💡</span><b>Электрик</b></button>
+        <button class="category" data-service="Муж на час"><span>🛠️</span><b>Муж на час</b></button>
+        <button class="category" data-service="Сборка мебели"><span>🪑</span><b>Сборка мебели</b></button>
+        <button class="category" data-service="Ремонт"><span>🧱</span><b>Ремонт</b></button>
+        <button class="category" data-service="Другая услуга"><span>➕</span><b>Другая услуга</b></button>
+      </div>
+    </section>
+
+    <section class="section form-section" id="requestSection">
+      <div class="section-title"><h3>Заявка на вызов мастера</h3></div>
+      <form id="requestForm">
+        <label>Какая услуга нужна?
+          <select id="service" required>
+            <option value="">Выберите услугу</option>
+            <option>Сантехник</option><option>Электрик</option><option>Муж на час</option>
+            <option>Сборка мебели</option><option>Ремонт</option><option>Другая услуга</option>
+          </select>
+        </label>
+        <label>Ваше имя<input id="name" required placeholder="Как к вам обращаться"></label>
+        <label>Телефон<input id="phone" required type="tel" placeholder="+7 ___ ___-__-__"></label>
+        <label>Адрес<input id="address" required placeholder="Улица, дом, квартира"></label>
+        <label>Опишите задачу<textarea id="details" rows="3" placeholder="Что нужно сделать?"></textarea></label>
+        <button class="primary wide" type="submit">Подготовить заявку</button>
+        <p class="hint">Демонстрационная версия: отправка заявки и её отображение у администратора подключаются следующим этапом.</p>
+      </form>
+      <div class="notice" id="notice" hidden></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Вы мастер?</h3></div>
+      <div class="master-card">
+        <p>Разместите свои услуги и получайте заявки от клиентов в Алексеевке.</p>
+        <button class="secondary" id="masterInfo">Стать мастером</button>
+        <p class="hint" id="masterHint" hidden>Регистрация мастеров будет подключена после настройки базы заявок.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Мастер рядом — Алексеевка</footer>
+  <script src="app.js"></script>
+</body>
+</html>

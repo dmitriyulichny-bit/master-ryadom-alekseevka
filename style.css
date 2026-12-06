@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#17212b;background:#f4f6f9}
+body{margin:0;max-width:760px;margin-inline:auto;padding-bottom:24px}
+.top{display:flex;align-items:center;gap:12px;padding:20px 18px 16px;background:#fff}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:#1677ff;color:#fff;display:grid;place-items:center;font-size:23px;font-weight:800}
+h1{font-size:19px;margin:0;font-weight:750}.top p{margin:3px 0 0;color:#6b7785;font-size:13px}
+main{padding:14px}
+.hero{background:linear-gradient(135deg,#1677ff,#4b9bff);color:white;border-radius:22px;padding:24px 20px}
+.eyebrow{font-size:12px;opacity:.85;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.hero h2{font-size:30px;line-height:1.12;margin:12px 0}
+.hero p{font-size:14px;line-height:1.5;max-width:280px;color:#eaf3ff}
+.primary{border:0;border-radius:13px;padding:14px 18px;background:#fff;color:#1265d8;font-size:15px;font-weight:750;cursor:pointer}
+.section{margin-top:22px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px}
+h3{font-size:18px;margin:0}.section-title span{font-size:12px;color:#7a8795}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.category{min-height:100px;border:1px solid #e8edf2;background:#fff;border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#25313d;cursor:pointer}
+.category span{font-size:27px}.category b{font-size:12px;text-align:center}
+.form-section{background:#fff;border-radius:20px;padding:18px 16px;border:1px solid #e9edf2}
+form{display:flex;flex-direction:column;gap:13px}
+label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650;color:#354454}
+input,select,textarea{width:100%;border:1px solid #dfe5ec;border-radius:12px;padding:13px;font:inherit;font-size:15px;color:#17212b;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#1677ff}
+textarea{resize:vertical}.wide{width:100%;background:#1677ff;color:white}
+.hint{font-size:11px;line-height:1.45;color:#8a96a3;font-weight:400;margin:0}
+.master-card{background:#fff;border-radius:16px;padding:16px;border:1px solid #e9edf2}
+.master-card p{font-size:14px;line-height:1.5;margin:0 0 12px;color:#586574}
+.secondary{background:#eef5ff;color:#176bd6;border:0;border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px}
+.notice{margin-top:14px;padding:13px;border-radius:12px;background:#fff7e6;color:#805500;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#98a2ad;font-size:12px;padding:22px}
+@media(min-width:560px){.categories{grid-template-columns:repeat(3,1fr)}main{padding:18px}.hero{padding:30px}}
