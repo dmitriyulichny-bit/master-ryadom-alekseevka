@@ -64,4 +64,120 @@
     notice.textContent = "Заявка успешно отправлена! Мы скоро с вами свяжемся.";
     document.getElementById("requestForm").reset();
   });
-})();
+  // АДМИН-ПАНЕЛЬ
+
+  const adminOpen = document.getElementById("adminOpen");
+  const adminLogin = document.getElementById("adminLogin");
+  const adminLoginForm = document.getElementById("adminLoginForm");
+  const adminMessage = document.getElementById("adminMessage");
+  const adminPanel = document.getElementById("adminPanel");
+  const adminLogout = document.getElementById("adminLogout");
+  const requestsList = document.getElementById("requestsList");
+
+  if (adminOpen && adminLoginForm && adminPanel && requestsList) {
+
+    adminOpen.addEventListener("click", () => {
+      adminLogin.hidden = !adminLogin.hidden;
+    });
+
+    adminLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      adminMessage.textContent = "Выполняется вход...";
+
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        adminMessage.textContent = "Ошибка входа: " + error.message;
+        return;
+      }
+
+      adminMessage.textContent = "Вход выполнен!";
+      adminLogin.hidden = true;
+      adminPanel.hidden = false;
+      adminOpen.hidden = true;
+
+      loadRequests();
+    });
+
+    async function loadRequests() {
+      requestsList.textContent = "Загружаем заявки...";
+
+      const { data, error } = await supabase
+        .from("requests")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        requestsList.textContent = "Ошибка загрузки: " + error.message;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        requestsList.textContent = "Заявок пока нет.";
+        return;
+      }
+
+      const safe = (value) => String(value ?? "").replace(
+        /[&<>"']/g,
+        (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        })[char]
+      );
+
+      requestsList.innerHTML = data.map((r) => `
+        <div class="request-card">
+          <h3>${safe(r.name)}</h3>
+          <p>Телефон: ${safe(r.phone)}</p>
+          <p>Услуга: ${safe(r.service)}</p>
+          <p>Адрес: ${safe(r.address)}</p>
+          <p>Описание: ${safe(r.description)}</p>
+          <p>Дата: ${safe(r.created_at)}</p>
+
+          <label>
+            Статус:
+            <select data-request-status="${safe(r.id)}">
+              <option value="new" ${r.status === "new" ? "selected" : ""}>Новая</option>
+              <option value="in_progress" ${r.status === "in_progress" ? "selected" : ""}>В работе</option>
+              <option value="completed" ${r.status === "completed" ? "selected" : ""}>Выполнена</option>
+              <option value="cancelled" ${r.status === "cancelled" ? "selected" : ""}>Отменена</option>
+            </select>
+          </label>
+        </div>
+      `).join("");
+
+      requestsList.querySelectorAll("[data-request-status]").forEach((select) => {
+        select.addEventListener("change", async () => {
+          const { error } = await supabase
+            .from("requests")
+            .update({ status: select.value })
+            .eq("id", select.dataset.requestStatus);
+
+          if (error) {
+            alert("Не удалось изменить статус: " + error.message);
+            return;
+          }
+
+          alert("Статус заявки обновлён!");
+        });
+      });
+    }
+
+    adminLogout.addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      adminPanel.hidden = true;
+      adminOpen.hidden = false;
+      adminLogin.hidden = true;
+      adminMessage.textContent = "";
+    });
+  } })();
