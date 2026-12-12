@@ -174,7 +174,7 @@
           alert("Статус заявки обновлён!");
         });
       });
-    }
+    
           requestsList.querySelectorAll("[data-request-delete]").forEach((button) => {
         button.addEventListener("click", async () => {
           if (!confirm("Точно удалить эту заявку?")) return;
