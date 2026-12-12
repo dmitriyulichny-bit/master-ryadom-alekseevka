@@ -1,5 +1,9 @@
 
-(function () {
+(function () { 
+  if (window.vkBridge) {
+  window.vkBridge.send("VKWebAppInit")
+    .catch(console.error);
+}
   const SUPABASE_URL = "https://snizypdkgpjcihjqetwg.supabase.co";
   const SUPABASE_KEY = "sb_publishable_av5QcEqW9iR3A0dMepPoAQ_odUrGzUw";
 
