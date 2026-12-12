@@ -177,6 +177,8 @@
     
           requestsList.querySelectorAll("[data-request-delete]").forEach((button) => {
         button.addEventListener("click", async () => {
+          alert("Нажатие кнопки работает!");
+          
           if (!confirm("Точно удалить эту заявку?")) return;
 
           const { error } = await supabase
