@@ -153,6 +153,9 @@
               <option value="cancelled" ${r.status === "cancelled" ? "selected" : ""}>Отменена</option>
             </select>
           </label>
+                    <button type="button" data-request-delete="${safe(r.id)}">
+            Удалить заявку
+          </button>
         </div>
       `).join("");
 
@@ -172,6 +175,24 @@
         });
       });
     }
+          requestsList.querySelectorAll("[data-request-delete]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          if (!confirm("Точно удалить эту заявку?")) return;
+
+          const { error } = await supabase
+            .from("requests")
+            .delete()
+            .eq("id", button.dataset.requestDelete);
+
+          if (error) {
+            alert("Ошибка удаления: " + error.message);
+            return;
+          }
+
+          alert("Заявка удалена!");
+          loadRequests();
+        });
+      });
 
     adminLogout.addEventListener("click", async () => {
       await supabase.auth.signOut();
