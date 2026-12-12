@@ -70,7 +70,28 @@
     </section>
   </main>
 
-  <footer>Мастер рядом — Алексеевка</footer>
+<section class="section" id="adminSection">
+  <h3>Администратор</h3>
+  <button class="secondary" id="adminOpen">Войти в админ-панель</button>
+
+  <div id="adminLogin" hidden>
+    <form id="adminLoginForm">
+      <label>Email администратора
+        <input id="adminEmail" type="email" required>
+      </label>
+      <label>Пароль
+        <input id="adminPassword" type="password" required>
+      </label>
+      <button class="primary wide" type="submit">Войти</button>
+    </form>
+    <p id="adminMessage" class="hint"></p>
+  </div>
+
+  <div id="adminPanel" hidden>
+    <button class="secondary" id="adminLogout">Выйти</button>
+    <div id="requestsList"></div>
+  </div>
+</section>  <footer>Мастер рядом — Алексеевка</footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
 </body>
