@@ -28,7 +28,44 @@
         SUPABASE_URL,
         SUPABASE_KEY
       );
+// Уведомления ВКонтакте — только для владельца
+(async function setupVkNotifications() {
+  const block = document.getElementById("vkNotificationsBlock");
+  const button = document.getElementById("enableVkNotifications");
+  const message = document.getElementById("vkNotificationsMessage");
 
+  if (!block || !button || !window.vkBridge) return;
+
+  try {
+    const user = await window.vkBridge.send("VKWebAppGetUserInfo");
+
+    if (Number(user.id) !== 602131242) return;
+
+    block.hidden = false;
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      message.textContent = "Ожидаем разрешение ВКонтакте...";
+
+      try {
+        await window.vkBridge.send(
+          "VKWebAppAllowMessagesFromGroup",
+          { group_id: 237902349 }
+        );
+
+        message.textContent = "Разрешение получено!";
+      } catch (error) {
+        message.textContent =
+          "Не удалось получить разрешение: " +
+          (error.message || "Попробуйте ещё раз");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  } catch (error) {
+    console.error("Ошибка VK Bridge:", error);
+  }
+})();
     } catch (error) {
       console.error(error);
     }
