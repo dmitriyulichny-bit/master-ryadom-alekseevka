@@ -39,7 +39,15 @@
   try {
     const user = await window.vkBridge.send("VKWebAppGetUserInfo");
 
-    if (Number(user.id) !== 602131242) return;
+    block.hidden = false;
+message.textContent = "Полученный VK ID: " + user.id;
+
+if (Number(user.id) !== 602131242) {
+  button.hidden = true;
+  return;
+}
+
+button.hidden = false;
 
     block.hidden = false;
 
