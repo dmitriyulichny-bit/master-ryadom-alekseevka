@@ -34,7 +34,19 @@
   const button = document.getElementById("enableVkNotifications");
   const message = document.getElementById("vkNotificationsMessage");
 
-  if (!block || !button || !window.vkBridge) return;
+  if (!block || !button) {
+  alert("Не найдена кнопка уведомлений в index.html");
+  return;
+}
+
+block.hidden = false;
+
+if (!window.vkBridge) {
+  message.textContent = "VK Bridge не обнаружен";
+  return;
+}
+
+message.textContent = "VK Bridge обнаружен. Проверяем пользователя...";
 
   try {
     const user = await window.vkBridge.send("VKWebAppGetUserInfo");
